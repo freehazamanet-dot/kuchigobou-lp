@@ -1,0 +1,2777 @@
+/* ============================================
+   久屋パーク歯科 口ゴボ矯正LP - スタイルシート
+   Brand Color: #0bbbff (シアンブルー)
+   Accent: #b8936a (ゴールド系)
+   ============================================ */
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Noto Sans JP', '游ゴシック', 'Yu Gothic', sans-serif;
+  color: #2d2d2d;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.3s;
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.sp-only {
+  display: none;
+}
+
+/* --- Typography --- */
+.section-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  color: #1a1a1a;
+  letter-spacing: 0.08em;
+}
+
+.section-label {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #0bbbff;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.section-desc {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.9;
+  margin-bottom: 48px;
+}
+
+.highlight {
+  color: #0bbbff;
+  position: relative;
+}
+
+.highlight-text {
+  background: linear-gradient(transparent 60%, rgba(11, 187, 255, 0.15) 60%);
+  padding: 0 4px;
+}
+
+.brand-accent {
+  color: #0bbbff;
+  font-weight: 700;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.3s;
+}
+
+.header.scrolled {
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0bbbff;
+  letter-spacing: 0.1em;
+}
+
+.logo-sub {
+  font-size: 0.7rem;
+  color: #888;
+  letter-spacing: 0.05em;
+}
+
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 24px;
+  background: linear-gradient(135deg, #0bbbff 0%, #0099dd 100%);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 50px;
+  letter-spacing: 0.08em;
+  transition: all 0.3s;
+}
+
+.header-cta:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(11, 187, 255, 0.4);
+}
+
+/* ============================================
+   FIRST VIEW
+   ============================================ */
+.fv {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 64px;
+  background: linear-gradient(135deg, #f8fcff 0%, #e8f4fd 30%, #f0f8ff 100%);
+  overflow: hidden;
+}
+
+.fv::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(11, 187, 255, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.fv-overlay {
+  display: none;
+}
+
+.fv-content {
+  flex: 1;
+  padding: 60px 0 60px 0;
+  max-width: 560px;
+  margin-left: calc((100vw - 1100px) / 2 + 24px);
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 1148px) {
+  .fv-content {
+    margin-left: 24px;
+  }
+}
+
+.fv-badge {
+  display: inline-block;
+  padding: 6px 20px;
+  background: linear-gradient(135deg, #0bbbff, #0099dd);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 50px;
+  letter-spacing: 0.15em;
+  margin-bottom: 24px;
+}
+
+.fv-headline {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1.4;
+  color: #1a1a1a;
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+}
+
+.fv-headline .highlight {
+  background: linear-gradient(transparent 50%, rgba(11, 187, 255, 0.15) 50%);
+  padding: 0 6px;
+}
+
+.fv-sub {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #555;
+  letter-spacing: 0.12em;
+  margin-bottom: 36px;
+}
+
+.fv-proof {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.fv-proof-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fv-proof-num {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #0bbbff;
+  line-height: 1.2;
+}
+
+.fv-proof-label {
+  font-size: 0.75rem;
+  color: #888;
+  letter-spacing: 0.1em;
+}
+
+.fv-btn {
+  margin-bottom: 12px;
+}
+
+.fv-note {
+  font-size: 0.8rem;
+  color: #999;
+}
+
+/* FV Visual - Before/After */
+.fv-visual {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.fv-before-after {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fv-ba-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+  text-align: center;
+  position: relative;
+}
+
+.fv-ba-img-placeholder {
+  width: 180px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fv-ba-img-placeholder svg {
+  width: 100%;
+  height: 100%;
+}
+
+.fv-ba-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #aaa;
+  letter-spacing: 0.15em;
+  margin-top: 8px;
+}
+
+.fv-after .fv-ba-label {
+  color: #0bbbff;
+}
+
+.fv-ba-eline {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 12px;
+  background: rgba(11, 187, 255, 0.1);
+  color: #0bbbff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 20px;
+}
+
+.fv-ba-arrow {
+  color: #0bbbff;
+  font-size: 1.2rem;
+  opacity: 0.6;
+}
+
+.fv-after {
+  border: 2px solid rgba(11, 187, 255, 0.2);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 40px;
+  background: linear-gradient(135deg, #0bbbff 0%, #0099dd 100%);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 60px;
+  letter-spacing: 0.08em;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(11, 187, 255, 0.3);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(11, 187, 255, 0.45);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 40px;
+  background: #fff;
+  color: #0bbbff;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 60px;
+  letter-spacing: 0.08em;
+  transition: all 0.3s;
+  border: 2px solid #0bbbff;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  opacity: 1;
+  background: rgba(11, 187, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.btn-large {
+  padding: 20px 48px;
+  font-size: 1.1rem;
+}
+
+.btn-icon {
+  font-size: 1.2em;
+}
+
+/* ============================================
+   PROBLEMS SECTION
+   ============================================ */
+.problems {
+  padding: 100px 0 80px;
+  background: #fff;
+}
+
+.problem-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 48px;
+}
+
+.problem-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 24px;
+  background: #f8f9fb;
+  border-radius: 14px;
+  border: 1px solid #eef1f5;
+  transition: all 0.3s;
+}
+
+.problem-item:hover {
+  border-color: rgba(11, 187, 255, 0.3);
+  background: #f5faff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.problem-icon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.problem-item p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.problem-item strong {
+  color: #0bbbff;
+}
+
+.problems-bridge {
+  text-align: center;
+  padding: 40px;
+  background: linear-gradient(135deg, rgba(11, 187, 255, 0.04) 0%, rgba(11, 187, 255, 0.08) 100%);
+  border-radius: 16px;
+  border: 1px solid rgba(11, 187, 255, 0.12);
+}
+
+.bridge-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 2;
+}
+
+.bridge-text strong {
+  font-size: 1.4rem;
+  color: #0bbbff;
+}
+
+/* ============================================
+   ABOUT 口ゴボ
+   ============================================ */
+.about-kuchigobou {
+  padding: 100px 0;
+  background: #f8fcff;
+}
+
+.about-content {
+  display: flex;
+  gap: 60px;
+  align-items: flex-start;
+}
+
+.about-text {
+  flex: 1.3;
+}
+
+.about-lead {
+  font-size: 1.05rem;
+  line-height: 2;
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #e8edf2;
+}
+
+.about-detail h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.15rem;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+  padding-left: 16px;
+  border-left: 3px solid #0bbbff;
+}
+
+.about-detail p {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  margin-bottom: 12px;
+}
+
+.about-visual {
+  flex: 0.7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eline-diagram {
+  background: #fff;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.eline-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #b8936a;
+  margin-bottom: 16px;
+  letter-spacing: 0.1em;
+}
+
+.eline-svg {
+  width: 200px;
+  height: auto;
+}
+
+/* ============================================
+   TYPE DIAGNOSIS
+   ============================================ */
+.type-diagnosis {
+  padding: 100px 0;
+  background: #fff;
+}
+
+.type-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.type-card {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s;
+  border: 1px solid #eef1f5;
+}
+
+.type-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+}
+
+.type-card-header {
+  padding: 24px 28px;
+  color: #fff;
+}
+
+.type-card-header.type-1 {
+  background: linear-gradient(135deg, #0bbbff, #0099dd);
+}
+
+.type-card-header.type-2 {
+  background: linear-gradient(135deg, #ff7eb3, #ff5a8a);
+}
+
+.type-card-header.type-3 {
+  background: linear-gradient(135deg, #b8936a, #9a7b56);
+}
+
+.type-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  opacity: 0.85;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.type-card-header h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.type-card-body {
+  padding: 28px;
+}
+
+.type-feature {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed #e0e4e8;
+}
+
+.type-symptoms {
+  margin-bottom: 20px;
+}
+
+.type-symptoms li {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  padding: 4px 0 4px 20px;
+  position: relative;
+  color: #555;
+}
+
+.type-symptoms li::before {
+  content: '•';
+  position: absolute;
+  left: 4px;
+  color: #ccc;
+}
+
+.type-treatment {
+  background: #f8f9fb;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+
+.type-treatment-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #999;
+  letter-spacing: 0.15em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.type-treatment p {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.type-severity {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #0bbbff;
+  padding: 4px 14px;
+  background: rgba(11, 187, 255, 0.08);
+  border-radius: 20px;
+}
+
+.diagnosis-cta {
+  text-align: center;
+  padding: 40px;
+  background: linear-gradient(135deg, #f8fcff, #e8f4fd);
+  border-radius: 20px;
+}
+
+.diagnosis-cta p {
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+  line-height: 1.9;
+}
+
+/* ============================================
+   REASONS - ひさぱが選ばれる理由
+   ============================================ */
+.reasons {
+  padding: 100px 0;
+  background: linear-gradient(180deg, #fff 0%, #f8fcff 100%);
+}
+
+.reason-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.reason-item {
+  display: flex;
+  gap: 28px;
+  padding: 36px 0;
+  border-bottom: 1px solid #eef1f5;
+  align-items: flex-start;
+}
+
+.reason-item:last-child {
+  border-bottom: none;
+}
+
+.reason-num {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: rgba(11, 187, 255, 0.2);
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: 60px;
+}
+
+.reason-content h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+}
+
+.reason-content p {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.9;
+}
+
+/* ============================================
+   TREATMENT COMPARE
+   ============================================ */
+.treatment-compare {
+  padding: 100px 0;
+  background: #fff;
+}
+
+.compare-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+.compare-table thead {
+  background: linear-gradient(135deg, #0bbbff, #0099dd);
+}
+
+.compare-table th {
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 18px 20px;
+  text-align: center;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.compare-table th:first-child {
+  text-align: left;
+  border-radius: 16px 0 0 0;
+}
+
+.compare-table th:last-child {
+  border-radius: 0 16px 0 0;
+}
+
+.compare-table td {
+  padding: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #f0f2f5;
+  vertical-align: middle;
+}
+
+.compare-table td:first-child {
+  text-align: left;
+}
+
+.compare-table tbody tr:last-child td:first-child {
+  border-radius: 0 0 0 16px;
+}
+
+.compare-table tbody tr:last-child td:last-child {
+  border-radius: 0 0 16px 0;
+}
+
+.compare-table tbody tr {
+  transition: background 0.3s;
+}
+
+.compare-table tbody tr:hover {
+  background: #f8fcff;
+}
+
+.table-sub {
+  display: block;
+  font-size: 0.75rem;
+  color: #999;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+.star-rating {
+  color: #0bbbff;
+  letter-spacing: 2px;
+  font-size: 0.95rem;
+}
+
+.compare-note {
+  text-align: center;
+  padding: 24px;
+  background: #f8f9fb;
+  border-radius: 12px;
+}
+
+.compare-note p {
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.8;
+}
+
+/* ============================================
+   PRICING
+   ============================================ */
+.pricing {
+  padding: 100px 0;
+  background: linear-gradient(180deg, #f8fcff 0%, #fff 100%);
+}
+
+.price-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.price-card {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  border: 1px solid #eef1f5;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.price-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+.price-card.popular {
+  border: 2px solid #0bbbff;
+  transform: scale(1.04);
+  z-index: 2;
+}
+
+.price-card.popular:hover {
+  transform: scale(1.04) translateY(-4px);
+}
+
+.price-popular-badge {
+  position: absolute;
+  top: 0;
+  right: 24px;
+  background: linear-gradient(135deg, #0bbbff, #0099dd);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 0 0 10px 10px;
+  letter-spacing: 0.1em;
+}
+
+.price-card-header {
+  padding: 32px 28px 20px;
+  text-align: center;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.price-card-header h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.price-tag-sub {
+  font-size: 0.8rem;
+  color: #999;
+}
+
+.price-card-body {
+  padding: 28px;
+  text-align: center;
+}
+
+.price-amount {
+  margin-bottom: 24px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+}
+
+.price-yen {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0bbbff;
+}
+
+.price-num {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #0bbbff;
+  letter-spacing: -0.02em;
+}
+
+.price-tax {
+  font-size: 0.8rem;
+  color: #999;
+}
+
+.price-includes li {
+  font-size: 0.85rem;
+  color: #666;
+  padding: 6px 0;
+  border-bottom: 1px dashed #eef1f5;
+  position: relative;
+  padding-left: 22px;
+}
+
+.price-includes li:last-child {
+  border-bottom: none;
+}
+
+.price-includes li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #0bbbff;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.payment-info {
+  text-align: center;
+  padding: 40px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+}
+
+.payment-info h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.1rem;
+  margin-bottom: 24px;
+  color: #1a1a1a;
+}
+
+.payment-options {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.payment-option {
+  text-align: center;
+}
+
+.payment-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.payment-option p {
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* ============================================
+   FLOW - 治療の流れ
+   ============================================ */
+.flow {
+  padding: 100px 0;
+  background: #fff;
+}
+
+.flow-steps {
+  max-width: 700px;
+  margin: 0 auto 40px;
+}
+
+.flow-step {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.flow-step-num {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #0bbbff, #0099dd);
+  padding: 8px 16px;
+  border-radius: 8px;
+  letter-spacing: 0.15em;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.flow-step-content {
+  flex: 1;
+}
+
+.flow-step-content h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0bbbff;
+  margin-bottom: 4px;
+}
+
+.flow-step-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+}
+
+.flow-step-content ul {
+  padding-left: 0;
+}
+
+.flow-step-content li {
+  font-size: 0.85rem;
+  color: #666;
+  padding: 4px 0 4px 20px;
+  position: relative;
+}
+
+.flow-step-content li::before {
+  content: '•';
+  position: absolute;
+  left: 4px;
+  color: #0bbbff;
+}
+
+.flow-connector {
+  display: flex;
+  justify-content: flex-start;
+  padding: 16px 0 16px 18px;
+}
+
+.flow-promise {
+  text-align: center;
+  padding: 32px;
+  background: #f8f9fb;
+  border-radius: 16px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.flow-promise p {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: #555;
+}
+
+/* ============================================
+   CASES - 症例
+   ============================================ */
+.cases {
+  padding: 100px 0;
+  background: #f8fcff;
+}
+
+/* Case Filter */
+.case-filter {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.case-filter-btn {
+  padding: 8px 20px;
+  border: 2px solid #e0e4ea;
+  border-radius: 30px;
+  background: #fff;
+  color: #666;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.case-filter-btn:hover {
+  border-color: #0bbbff;
+  color: #0bbbff;
+}
+
+.case-filter-btn.active {
+  background: #0bbbff;
+  border-color: #0bbbff;
+  color: #fff;
+}
+
+/* Case List */
+.case-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-bottom: 24px;
+}
+
+.case-item {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
+}
+
+.case-item:hover {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.case-item.hidden {
+  display: none;
+}
+
+.case-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: #f8f9fb;
+  border-bottom: 1px solid #eef1f5;
+}
+
+.case-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0bbbff;
+  background: rgba(11, 187, 255, 0.08);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.case-age {
+  font-size: 0.8rem;
+  color: #999;
+}
+
+.case-ba {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 16px;
+  gap: 8px;
+}
+
+.case-before,
+.case-after {
+  flex: 1;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f0f2f5;
+}
+
+.case-before img,
+.case-after img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.case-ba-label {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 2px 10px;
+  border-radius: 12px;
+  z-index: 1;
+  letter-spacing: 0.05em;
+}
+
+.case-after .case-ba-label {
+  background: rgba(11, 187, 255, 0.8);
+}
+
+.case-arrow {
+  display: flex;
+  align-items: center;
+  color: #0bbbff;
+  font-size: 1rem;
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.case-detail {
+  padding: 0 20px 20px;
+}
+
+.case-chief {
+  font-size: 0.8rem;
+  color: #555;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  background: #f8f9fb;
+  border-radius: 8px;
+  border-left: 3px solid #0bbbff;
+  line-height: 1.5;
+}
+
+.case-detail-row {
+  display: flex;
+  padding: 6px 0;
+  border-bottom: 1px dashed #eef1f5;
+  font-size: 0.82rem;
+}
+
+.case-detail-row:last-child {
+  border-bottom: none;
+}
+
+.case-label {
+  font-weight: 600;
+  color: #999;
+  min-width: 72px;
+  flex-shrink: 0;
+}
+
+/* もっと見るボタン */
+.case-more-wrap {
+  text-align: center;
+  margin: 32px 0 24px;
+}
+
+.case-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 40px;
+  background: #fff;
+  border: 2px solid #0bbbff;
+  border-radius: 40px;
+  color: #0bbbff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.case-more-btn:hover {
+  background: #0bbbff;
+  color: #fff;
+}
+
+.case-more-btn.hidden {
+  display: none;
+}
+
+.case-more-count {
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+.case-disclaimer {
+  text-align: center;
+  font-size: 0.78rem;
+  color: #aaa;
+  line-height: 1.8;
+}
+
+/* ============================================
+   FAQ
+   ============================================ */
+.faq {
+  padding: 100px 0;
+  background: #fff;
+}
+
+.faq-list {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid #eef1f5;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.faq-item summary {
+  padding: 24px 40px 24px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  cursor: pointer;
+  position: relative;
+  list-style: none;
+  line-height: 1.6;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  color: #0bbbff;
+  font-weight: 300;
+  transition: transform 0.3s;
+}
+
+.faq-item[open] summary::after {
+  content: '−';
+}
+
+.faq-answer {
+  padding: 0 0 24px;
+}
+
+.faq-answer p {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.9;
+}
+
+/* ============================================
+   CLINIC INFO
+   ============================================ */
+.clinic-info {
+  padding: 100px 0;
+  background: #f8fcff;
+}
+
+.clinic-content {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+.clinic-detail {
+  flex: 1;
+}
+
+.clinic-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #1a1a1a;
+}
+
+.clinic-brand {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eef1f5;
+}
+
+.clinic-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.clinic-table th {
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #999;
+  padding: 12px 16px 12px 0;
+  vertical-align: top;
+  white-space: nowrap;
+  width: 80px;
+}
+
+.clinic-table td {
+  font-size: 0.9rem;
+  padding: 12px 0;
+  border-bottom: 1px dashed #eef1f5;
+  line-height: 1.7;
+}
+
+.clinic-table td a {
+  color: #0bbbff;
+  font-weight: 600;
+}
+
+.clinic-map {
+  flex: 1;
+}
+
+.map-placeholder {
+  width: 100%;
+  height: 360px;
+  background: #e8edf2;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.map-placeholder p {
+  font-size: 0.9rem;
+  color: #aaa;
+  font-weight: 600;
+}
+
+.map-placeholder span {
+  font-size: 0.8rem;
+  color: #bbb;
+}
+
+/* ============================================
+   CTA FINAL
+   ============================================ */
+.cta-final {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #0a3d5c 0%, #0d5f8a 50%, #0b7eb5 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-final::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(11, 187, 255, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.cta-final-inner {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.cta-final-pre {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 16px;
+  letter-spacing: 0.1em;
+}
+
+.cta-final-headline {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 32px;
+  letter-spacing: 0.08em;
+}
+
+.cta-final-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.cta-price-label {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.cta-price-amount {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.cta-price-tax {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cta-final-includes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  margin-bottom: 40px;
+}
+
+.cta-final-includes li {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.85);
+  padding-left: 20px;
+  position: relative;
+}
+
+.cta-final-includes li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #0bbbff;
+  font-weight: 700;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.cta-buttons .btn-primary {
+  background: #fff;
+  color: #0b7eb5;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.cta-buttons .btn-primary:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.cta-buttons .btn-secondary {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+  background: transparent;
+}
+
+.cta-buttons .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.cta-final-note {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.8;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  padding: 40px 0;
+  background: #1a1a1a;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer .logo-mark {
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.footer .logo-sub {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.footer-copy {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ============================================
+   FIXED CTA (SP)
+   ============================================ */
+.fixed-cta-sp {
+  display: none;
+}
+
+/* ============================================
+   URGENCY BADGE (FV)
+   ============================================ */
+.fv-urgency {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  background: #fff3f3;
+  border: 1px solid #ffcccc;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  color: #cc3333;
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+
+.urgency-pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #ff4444;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+.urgency-count {
+  font-size: 1.1em;
+  font-weight: 900;
+}
+
+.fv-micro {
+  font-size: 0.75rem;
+  color: #aaa;
+  margin-top: 4px;
+}
+
+.btn-arrow {
+  font-size: 1.1em;
+  transition: transform 0.3s;
+}
+
+.btn-primary:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* FV Before/After improved */
+.fv-ba-img {
+  width: 180px;
+  height: 230px;
+}
+
+.fv-ba-img svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* FV Placeholder (写真待ち) */
+.fv-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f0f4f8, #e4eaf0);
+  border-radius: 12px;
+  border: 2px dashed #c8d0da;
+  gap: 8px;
+}
+
+.fv-placeholder-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #aaa;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.fv-placeholder-text {
+  font-size: 0.7rem;
+  color: #999;
+  text-align: center;
+  line-height: 1.5;
+  padding: 0 12px;
+}
+
+.fv-placeholder-after {
+  border-color: rgba(11, 187, 255, 0.3);
+  background: linear-gradient(135deg, #eef7ff, #ddf0ff);
+}
+
+.fv-ba-arrow-wrap {
+  flex-shrink: 0;
+}
+
+.fv-ba-label-after {
+  color: #0bbbff;
+}
+
+/* ============================================
+   TRUST BAR
+   ============================================ */
+.trust-bar {
+  padding: 20px 0;
+  background: #fff;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.trust-bar-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.trust-item span {
+  font-size: 0.75rem;
+  color: #888;
+  line-height: 1.5;
+}
+
+.trust-item strong {
+  color: #0bbbff;
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   DOCTOR SECTION
+   ============================================ */
+.doctor {
+  padding: 100px 0;
+  background: #fff;
+}
+
+.doctor-content {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+}
+
+.doctor-photo {
+  flex-shrink: 0;
+  width: 260px;
+}
+
+.doctor-svg,
+.doctor-img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.doctor-info {
+  flex: 1;
+}
+
+.doctor-name-area {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #eef1f5;
+}
+
+.doctor-position {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #0bbbff;
+  letter-spacing: 0.15em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.doctor-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.doctor-name-en {
+  font-size: 0.8rem;
+  color: #bbb;
+  letter-spacing: 0.1em;
+}
+
+.doctor-credentials {
+  margin-bottom: 28px;
+}
+
+.credential-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.doctor-message {
+  background: linear-gradient(135deg, #f8fcff, #e8f4fd);
+  border-radius: 16px;
+  padding: 28px;
+  border-left: 4px solid #0bbbff;
+  margin: 0;
+}
+
+.doctor-message p {
+  font-size: 0.9rem;
+  line-height: 1.9;
+  color: #555;
+  font-style: normal;
+}
+
+/* ============================================
+   MID-CTA
+   ============================================ */
+.mid-cta {
+  padding: 48px 0;
+  background: linear-gradient(135deg, #0bbbff 0%, #0099dd 100%);
+}
+
+.mid-cta-inner {
+  text-align: center;
+}
+
+.mid-cta-text {
+  font-size: 1.1rem;
+  color: #fff;
+  margin-bottom: 20px;
+  letter-spacing: 0.05em;
+}
+
+.mid-cta-text strong {
+  font-size: 1.2em;
+}
+
+.mid-cta .btn-primary {
+  background: #fff;
+  color: #0bbbff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  margin-bottom: 12px;
+}
+
+.mid-cta .btn-primary:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.mid-cta-note {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ============================================
+   TESTIMONIALS
+   ============================================ */
+.testimonials {
+  padding: 100px 0;
+  background: #f8fcff;
+}
+
+.testimonial-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.testimonial-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eef1f5;
+  transition: all 0.3s;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+.testimonial-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.testimonial-avatar {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.testimonial-avatar svg {
+  width: 100%;
+  height: 100%;
+}
+
+.testimonial-meta {
+  flex: 1;
+}
+
+.testimonial-name {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.testimonial-detail {
+  font-size: 0.7rem;
+  color: #999;
+}
+
+.testimonial-stars {
+  color: #FFB800;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+}
+
+.testimonial-text {
+  font-size: 0.85rem;
+  color: #555;
+  line-height: 1.9;
+  margin-bottom: 12px;
+}
+
+.testimonial-period {
+  font-size: 0.75rem;
+  color: #bbb;
+}
+
+.testimonial-note {
+  text-align: center;
+}
+
+.testimonial-note p {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+/* ============================================
+   GOOGLE口コミ SECTION
+   ============================================ */
+.google-review {
+  padding: 100px 0;
+  background: #f8fcff;
+}
+
+.review-summary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  max-width: 640px;
+  margin: 0 auto 40px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eef1f5;
+}
+
+.review-score {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.review-score-num {
+  display: block;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.1;
+}
+
+.review-score-stars {
+  font-size: 1.2rem;
+  color: #FBBC04;
+  letter-spacing: 2px;
+  margin: 6px 0;
+}
+
+.review-score-count {
+  font-size: 0.75rem;
+  color: #999;
+  display: block;
+}
+
+.review-bars {
+  flex: 1;
+  max-width: 280px;
+}
+
+.review-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.review-bar-row span {
+  width: 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #888;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.review-bar {
+  flex: 1;
+  height: 10px;
+  background: #eef1f5;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.review-bar-fill {
+  height: 100%;
+  background: #FBBC04;
+  border-radius: 5px;
+  transition: width 0.6s ease;
+}
+
+.review-cta {
+  text-align: center;
+}
+
+.btn-review {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: #fff;
+  color: #555;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 50px;
+  border: 2px solid #eef1f5;
+  letter-spacing: 0.05em;
+  transition: all 0.3s;
+}
+
+.btn-review:hover {
+  opacity: 1;
+  border-color: #FBBC04;
+  color: #333;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* ============================================
+   LINE BUTTON
+   ============================================ */
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 40px;
+  background: #06C755;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 60px;
+  letter-spacing: 0.08em;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(6, 199, 85, 0.3);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-line:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(6, 199, 85, 0.45);
+}
+
+/* CTA Urgency badge */
+.cta-urgency-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 24px;
+  background: rgba(255, 68, 68, 0.15);
+  border: 1px solid rgba(255, 68, 68, 0.3);
+  border-radius: 50px;
+  font-size: 0.85rem;
+  color: #ff8888;
+  margin-bottom: 20px;
+}
+
+.cta-urgency-badge strong {
+  font-size: 1.3em;
+  color: #ffaaaa;
+}
+
+/* CTA Phone link */
+.cta-phone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.cta-phone strong {
+  color: #fff;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+}
+
+.cta-phone-hours {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Fixed CTA SP - Improved */
+.fixed-cta-inner {
+  display: flex;
+  gap: 8px;
+}
+
+.fixed-cta-phone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 14px 16px;
+  background: #f0f2f5;
+  color: #0bbbff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   RESPONSIVE - TABLET
+   ============================================ */
+@media (max-width: 960px) {
+  .fv {
+    flex-direction: column;
+    min-height: auto;
+    padding-top: 80px;
+  }
+
+  .fv-content {
+    margin-left: 0;
+    padding: 40px 24px;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .fv-headline {
+    font-size: 2.2rem;
+  }
+
+  .fv-proof {
+    justify-content: center;
+  }
+
+  .fv-visual {
+    padding: 20px 24px 40px;
+  }
+
+  .about-content {
+    flex-direction: column;
+  }
+
+  .about-visual {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .type-cards {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .price-cards {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .price-card.popular {
+    transform: none;
+  }
+
+  .price-card.popular:hover {
+    transform: translateY(-4px);
+  }
+
+  .case-filter {
+    gap: 8px;
+  }
+
+  .case-filter-btn {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+  }
+
+  .case-list {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .clinic-content {
+    flex-direction: column;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .problem-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .doctor-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .doctor-photo {
+    width: 200px;
+    margin: 0 auto;
+  }
+
+  .credential-item {
+    justify-content: center;
+  }
+
+  .doctor-message {
+    text-align: left;
+  }
+
+  .testimonial-list {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .review-summary {
+    gap: 32px;
+    padding: 32px;
+  }
+
+  .trust-bar-inner {
+    gap: 24px;
+  }
+
+  .cta-phone {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE
+   ============================================ */
+@media (max-width: 640px) {
+  html {
+    font-size: 15px;
+  }
+
+  .sp-only {
+    display: inline;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+  }
+
+  .section-desc {
+    font-size: 0.85rem;
+    margin-bottom: 36px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  /* Header SP */
+  .header-inner {
+    height: 56px;
+    padding: 0 16px;
+  }
+
+  .logo-sub {
+    display: none;
+  }
+
+  .header-cta {
+    font-size: 0.75rem;
+    padding: 6px 16px;
+  }
+
+  /* FV SP */
+  .fv {
+    padding-top: 56px;
+  }
+
+  .fv-content {
+    padding: 32px 16px;
+  }
+
+  .fv-badge {
+    font-size: 0.7rem;
+    padding: 5px 16px;
+  }
+
+  .fv-headline {
+    font-size: 1.8rem;
+  }
+
+  .fv-sub {
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+  }
+
+  .fv-proof {
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .fv-proof-num {
+    font-size: 1.8rem;
+  }
+
+  .fv-proof-label {
+    font-size: 0.65rem;
+  }
+
+  .fv-btn {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 0.9rem;
+  }
+
+  .fv-visual {
+    padding: 0 16px 32px;
+  }
+
+  .fv-ba-card {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .fv-ba-img-placeholder {
+    width: 120px;
+    height: 150px;
+  }
+
+  /* Problems SP */
+  .problems {
+    padding: 60px 0;
+  }
+
+  .problem-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .problem-item {
+    padding: 16px 20px;
+  }
+
+  .problems-bridge {
+    padding: 28px 20px;
+  }
+
+  .bridge-text {
+    font-size: 1rem;
+  }
+
+  .bridge-text strong {
+    font-size: 1.2rem;
+  }
+
+  /* About SP */
+  .about-kuchigobou {
+    padding: 60px 0;
+  }
+
+  .about-content {
+    gap: 32px;
+  }
+
+  .eline-diagram {
+    padding: 24px;
+  }
+
+  .eline-svg {
+    width: 160px;
+  }
+
+  /* Type Diagnosis SP */
+  .type-diagnosis {
+    padding: 60px 0;
+  }
+
+  .type-cards {
+    gap: 16px;
+  }
+
+  .diagnosis-cta {
+    padding: 28px 20px;
+  }
+
+  .diagnosis-cta p {
+    font-size: 0.85rem;
+  }
+
+  /* Reasons SP */
+  .reasons {
+    padding: 60px 0;
+  }
+
+  .reason-item {
+    flex-direction: column;
+    gap: 8px;
+    padding: 28px 0;
+  }
+
+  .reason-num {
+    font-size: 1.8rem;
+  }
+
+  /* Treatment Compare SP */
+  .treatment-compare {
+    padding: 60px 0;
+  }
+
+  /* Pricing SP */
+  .pricing {
+    padding: 60px 0;
+  }
+
+  .price-cards {
+    gap: 16px;
+  }
+
+  .price-num {
+    font-size: 2rem;
+  }
+
+  .payment-options {
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+
+  /* Flow SP */
+  .flow {
+    padding: 60px 0;
+  }
+
+  .flow-step {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .flow-connector {
+    padding: 8px 0 8px 0;
+    justify-content: center;
+  }
+
+  /* Cases SP */
+  .cases {
+    padding: 60px 0;
+  }
+
+  .case-filter {
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+
+  .case-filter-btn {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+  }
+
+  .case-ba {
+    padding: 12px;
+    gap: 6px;
+  }
+
+  .case-before img,
+  .case-after img {
+    height: 150px;
+  }
+
+  .case-chief {
+    font-size: 0.75rem;
+  }
+
+  /* FAQ SP */
+  .faq {
+    padding: 60px 0;
+  }
+
+  .faq-item summary {
+    font-size: 0.9rem;
+    padding: 20px 32px 20px 0;
+  }
+
+  /* Clinic SP */
+  .clinic-info {
+    padding: 60px 0;
+  }
+
+  .map-placeholder {
+    height: 240px;
+  }
+
+  /* CTA Final SP */
+  .cta-final {
+    padding: 60px 0 100px;
+  }
+
+  .cta-final-headline {
+    font-size: 1.8rem;
+  }
+
+  .cta-price-amount {
+    font-size: 2.4rem;
+  }
+
+  .cta-final-includes {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cta-buttons .btn-large {
+    width: 100%;
+    padding: 18px 24px;
+    font-size: 0.95rem;
+  }
+
+  /* Footer SP */
+  .footer-inner {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  /* Fixed CTA SP */
+  .fixed-cta-sp {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 -2px 20px rgba(0, 0, 0, 0.1);
+    z-index: 999;
+  }
+
+  .fixed-cta-btn {
+    display: block;
+    flex: 1;
+    text-align: center;
+    padding: 14px;
+    background: linear-gradient(135deg, #0bbbff 0%, #0099dd 100%);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 12px;
+    letter-spacing: 0.1em;
+    box-shadow: 0 4px 15px rgba(11, 187, 255, 0.3);
+  }
+
+  /* Trust Bar SP */
+  .trust-bar {
+    padding: 16px 0;
+  }
+
+  .trust-bar-inner {
+    gap: 16px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .trust-item {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
+  .trust-item svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .trust-item span {
+    font-size: 0.65rem;
+    white-space: nowrap;
+  }
+
+  /* Doctor SP */
+  .doctor {
+    padding: 60px 0;
+  }
+
+  .doctor-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .doctor-photo {
+    width: 180px;
+    margin: 0 auto;
+  }
+
+  .doctor-name {
+    font-size: 1.3rem;
+  }
+
+  .credential-item {
+    justify-content: center;
+    font-size: 0.8rem;
+  }
+
+  .doctor-message {
+    padding: 20px;
+    text-align: left;
+  }
+
+  .doctor-message p {
+    font-size: 0.85rem;
+  }
+
+  /* Mid CTA SP */
+  .mid-cta {
+    padding: 36px 0;
+  }
+
+  .mid-cta-text {
+    font-size: 0.95rem;
+  }
+
+  .mid-cta .btn-primary {
+    width: 100%;
+  }
+
+  /* Testimonials SP */
+  .testimonials {
+    padding: 60px 0;
+  }
+
+  .testimonial-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .testimonial-card {
+    padding: 20px;
+  }
+
+  .testimonial-text {
+    font-size: 0.8rem;
+  }
+
+  /* Google口コミ SP */
+  .google-review {
+    padding: 60px 0;
+  }
+
+  .review-summary {
+    flex-direction: column;
+    gap: 24px;
+    padding: 28px 20px;
+  }
+
+  .review-score-num {
+    font-size: 2.6rem;
+  }
+
+  .review-bars {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .btn-review {
+    font-size: 0.8rem;
+    padding: 12px 24px;
+  }
+
+  /* FV Placeholder SP */
+  .fv-placeholder-text {
+    font-size: 0.6rem;
+  }
+
+  /* FV urgency */
+  .fv-urgency {
+    font-size: 0.7rem;
+    padding: 5px 14px;
+  }
+
+  .fv-ba-img {
+    width: 130px;
+    height: 170px;
+  }
+
+  /* CTA Line button SP */
+  .btn-line.btn-large {
+    width: 100%;
+    padding: 18px 24px;
+    font-size: 0.95rem;
+  }
+
+  .cta-phone {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.8rem;
+  }
+}
